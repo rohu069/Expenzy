@@ -77,7 +77,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
       builder:
           (ctx) => StatefulBuilder(
             builder: (BuildContext context, StateSetter setModalState) {
-              return Container(
+              return SingleChildScrollView(
+                child: Container(
             decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
@@ -119,7 +120,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Lottie.asset(
-                              _categoryAnimations[category]!,
+                              _categoryAnimations[category] ?? 'assets/json/shopping.json',
                               width: 40,
                               height: 40,
                             ),
@@ -209,7 +210,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
                       labelText: 'Amount (₹)',
                       prefixIcon: Icon(
                         Icons.currency_rupee,
-                        color: _categoryColors[category],
+                        color: _categoryColors[category] ?? Colors.black,
                       ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
@@ -284,7 +285,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
                           Navigator.pop(ctx);
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _categoryColors[category],
+                          backgroundColor: _categoryColors[category] ?? Colors.black,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
@@ -307,7 +308,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
                 const SizedBox(height: 24),
               ],
             ),
-          );
+          ));
         },
       ),
     );
@@ -739,7 +740,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Lottie.asset(
-                _categoryAnimations[category]!,
+                _categoryAnimations[category] ?? 'assets/json/shopping.json',
                 width: 40,
                 height: 40,
               ),
@@ -830,7 +831,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> with TickerProviderStat
               borderRadius: BorderRadius.circular(12),
             ),
             child: Lottie.asset(
-              _categoryAnimations[expense.category]!,
+              _categoryAnimations[expense.category] ?? 'assets/json/shopping.json',
               width: 36,
               height: 36,
             ),

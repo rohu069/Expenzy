@@ -134,12 +134,10 @@ class _SalaryScreenState extends State<SalaryScreen> with TickerProviderStateMix
               ],
             ),
             const SizedBox(height: 32),
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Theme.of(context).colorScheme.onSurface, width: 4),
-              ),
+            NeoCard(
+              borderRadius: 8,
+              borderWidth: 2,
+              padding: EdgeInsets.zero,
               child: TextField(
                 controller: _salaryController,
                 keyboardType: TextInputType.number,
@@ -332,12 +330,10 @@ class _SalaryScreenState extends State<SalaryScreen> with TickerProviderStateMix
               ],
             ),
             const SizedBox(height: 32),
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Theme.of(context).colorScheme.onSurface, width: 4),
-              ),
+            NeoCard(
+              borderRadius: 8,
+              borderWidth: 2,
+              padding: EdgeInsets.zero,
               child: TextField(
                 controller: editController,
                 keyboardType: TextInputType.number,

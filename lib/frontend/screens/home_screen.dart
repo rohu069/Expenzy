@@ -226,18 +226,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildQuickStats() {
     // Calculate this week's expenses
     final now = DateTime.now();
-    final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
-    final endOfWeek = startOfWeek.add(const Duration(days: 6));
+    final today = DateTime(now.year, now.month, now.day);
+    
+    // Find Sunday of the current week (consistent with WeeklyChartCard)
+    final startOfWeek = today.subtract(Duration(days: today.weekday % 7));
+    final endOfWeek = startOfWeek.add(const Duration(days: 6, hours: 23, minutes: 59, seconds: 59));
 
     final allExpenses = _expenseService.getAllExpenses();
 
     // Filter expenses for this week
     final thisWeekExpenses =
         allExpenses.where((expense) {
-          return expense.date.isAfter(
-                startOfWeek.subtract(const Duration(days: 1)),
-              ) &&
-              expense.date.isBefore(endOfWeek.add(const Duration(days: 1)));
+          return expense.date.isAfter(startOfWeek.subtract(const Duration(seconds: 1))) &&
+                 expense.date.isBefore(endOfWeek.add(const Duration(seconds: 1)));
         }).toList();
 
     final thisWeekTotal = thisWeekExpenses.fold<double>(
@@ -254,16 +255,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Determine trend for this week
     final previousWeekStart = startOfWeek.subtract(const Duration(days: 7));
-    final previousWeekEnd = startOfWeek.subtract(const Duration(days: 1));
+    final previousWeekEnd = endOfWeek.subtract(const Duration(days: 7));
 
     final previousWeekExpenses =
         allExpenses.where((expense) {
-          return expense.date.isAfter(
-                previousWeekStart.subtract(const Duration(days: 1)),
-              ) &&
-              expense.date.isBefore(
-                previousWeekEnd.add(const Duration(days: 1)),
-              );
+          return expense.date.isAfter(previousWeekStart.subtract(const Duration(seconds: 1))) &&
+                 expense.date.isBefore(previousWeekEnd.add(const Duration(seconds: 1)));
         }).toList();
 
     final previousWeekTotal = previousWeekExpenses.fold<double>(
