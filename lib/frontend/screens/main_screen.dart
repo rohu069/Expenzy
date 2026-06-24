@@ -343,8 +343,8 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
   void _showAddExpenseBottomSheet(BuildContext context) {
     final amountController = TextEditingController();
     final descriptionController = TextEditingController();
-    String selectedCategory = 'Grocery/Food';
-    final categories = ['Grocery/Food', 'Bills', 'Loan'];
+    String selectedCategory = 'Grocery';
+    final categories = ['Grocery', 'Bills', 'Loan'];
     final ExpenseService service = ExpenseService();
     DateTime selectedDate = DateTime.now();
 
